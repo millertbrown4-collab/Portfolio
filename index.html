@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miller Brown Portfolio</title>
+<meta name="description" content="Miller Brown: marketing research, strategy, and insights work. University of Kansas, Marketing and International Business, May 2027.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Miller Brown | Marketing Portfolio">
+<meta property="og:description" content="Marketing research, strategy, and insights work. University of Kansas, Marketing and International Business, May 2027.">
+<meta property="og:image" content="https://millerbrown.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Miller Brown, marketing portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#131211);--ink:light-dark(#1c1b19,#f1ede4);--muted:light-dark(#6b665e,#a8a297);--rule:light-dark(#dedad2,#2c2a26);--card:light-dark(#ecE8e0,#1e1c19);--forest:#2f4632;--espresso:#3b2a1e;--clay:#7c3f24;--cream:#f5efe4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11152b;--ink:#f1ede4;--muted:#aeb0c4;--rule:#2a2f4a;--card:#1a1f3a}}
+:root[data-theme="dark"]{--bg:#11152b;--ink:#f1ede4;--muted:#aeb0c4;--rule:#2a2f4a;--card:#1a1f3a}
+*{box-sizing:border-box}
+html.snapping{scroll-snap-type:y mandatory}
+@media(max-width:900px){html.snapping{scroll-snap-type:y proximity}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{margin:0;font-weight:400}
+.d{font-family:Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:.9;letter-spacing:0}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;color:var(--muted);font-size:clamp(18px,1.5vw,22px)}
+.wrap{width:min(100% - 32px,1380px);margin-inline:auto}
+@media(min-width:700px){.wrap{width:min(100% - 120px,1380px)}}
+
+/* header: blends over every panel */
+header.top{position:fixed;inset:0 0 auto 0;z-index:10;color:var(--ink);padding:22px 0;pointer-events:none}
+/* always-visible bar: once scrolled, a soft blur behind it keeps the links readable over any section */
+header.top::before,header.top::after{content:"";position:absolute;top:0;bottom:-16px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .3s;-webkit-mask-composite:source-in;mask-composite:intersect}
+/* blur only behind the name (left) and the links (right), so the middle where the two halves meet stays sharp */
+header.top::before{left:0;width:min(340px,38%);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent),linear-gradient(90deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent),linear-gradient(90deg,#000 75%,transparent)}
+header.top::after{right:0;width:min(560px,42%);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent),linear-gradient(270deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent),linear-gradient(270deg,#000 80%,transparent)}
+header.top.scrolled::before,header.top.scrolled::after{opacity:1}
+@media(max-width:900px){header.top::before{width:auto;right:0;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}header.top::after{display:none}}
+header.top .brand,header.top nav,header.top .talk{transition:color .25s}
+header.top .on{color:#f5efe4;text-shadow:0 1px 3px rgb(10 14 26 / .35),0 1px 14px rgb(10 14 26 / .45)}
+.dbr{display:inline}@media(max-width:700px){.dbr{display:none}}
+html{overflow-x:clip}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header.top a{pointer-events:auto;text-decoration:none}
+.brand{font:26px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+header nav{display:flex;gap:clamp(20px,2.4vw,36px);margin:0 clamp(28px,3vw,48px) 0 auto;font-weight:500;font-size:17px}
+header nav a:hover,.talk:hover{opacity:.7}
+.talk{font-weight:500;text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:2px!important}
+@media(max-width:760px){header nav{display:none}}
+
+/* snap sections */
+.snap{min-height:100vh;min-height:100svh;scroll-snap-align:start;position:relative}
+.half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.half>.txt{padding:clamp(96px,12vh,140px) clamp(16px,5vw,90px) clamp(40px,7vh,80px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px)}
+.panel{position:relative;overflow:hidden;color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(96px,12vh,140px) clamp(16px,4vw,64px) clamp(32px,6vh,64px)}
+.p-forest{background:linear-gradient(165deg,#4f8fca 0%,#2563a6 42%,#143563 100%)}
+.p-espresso{background:linear-gradient(165deg,#c9806c 0%,#a05a78 42%,#3b2d5c 100%)}
+.p-clay{background:linear-gradient(165deg,#bf7a66 0%,#6f6a9e 45%,#1c3a6b 100%)}
+.panel .idx,.panel p,.stats span{text-shadow:0 1px 12px rgb(20 18 40 / .35)}
+.proj .panel .idx{text-shadow:0 1px 10px rgb(14 14 30 / .55)}
+@media(max-width:900px){.half{grid-template-columns:minmax(0,1fr)}.half>.txt{padding-top:56px}.panel{min-height:70svh}}
+
+/* hero */
+.hero .photo{margin:0;position:relative;min-height:100svh;background:#2a2622}
+.hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.hero h1{font-size:clamp(84px,11.5vw,210px);line-height:.86}
+
+.hero .stmt{font-size:clamp(24px,2.3vw,38px);line-height:1.2;font-weight:600;letter-spacing:-.02em;max-width:20ch;margin:0}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--muted);margin:0}
+@media(max-width:900px){.hero .photo{min-height:58svh}}
+
+/* about */
+.facts{display:grid;gap:clamp(14px,3vh,32px)}
+.facts div{border-top:1px solid rgb(245 239 228 / .25);padding-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end}
+.facts b{font:400 clamp(64px,8vw,128px)/.85 Anton,Impact,sans-serif}
+.facts span{font-size:15px;color:rgb(245 239 228 / .72);max-width:26ch;padding-bottom:6px}
+.facts span strong{color:#f5efe4;font-weight:600;font-size:1.13em;letter-spacing:-.005em}
+.big{font-size:clamp(64px,8.4vw,150px)}
+.para{color:var(--muted);font-size:clamp(17px,1.35vw,20px);line-height:1.75;max-width:56ch;margin:0}
+.para b{color:var(--ink);font-weight:500}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,64px);margin-top:clamp(24px,4vh,48px)}
+.skills div{border-top:1px solid var(--rule);padding:clamp(14px,2.2vh,24px) 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
+.skills .n{grid-row:span 2}
+.skills h3{font-weight:600;font-size:19px;line-height:1.3}
+.skills p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.tools{border-top:1px solid var(--rule);padding-top:clamp(14px,2.2vh,24px);display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.tools .it{font-size:18px}
+.tools p{margin:0;font-weight:600;font-size:17px;line-height:1.4}
+@media(min-width:1000px){#skills .big{font-size:clamp(48px,min(5.2vw,10vh),84px)}#skills .dbr{display:none}.skills{grid-template-columns:repeat(3,minmax(0,1fr))}.skills div{align-content:start}}
+.sec{padding:clamp(96px,13vh,150px) 0 clamp(40px,7vh,80px);display:flex;flex-direction:column;justify-content:center}
+@media(max-width:700px){.skills{grid-template-columns:minmax(0,1fr)}}
+
+/* projects */
+.ptitle{font-size:clamp(78px,17vw,330px);line-height:.85}
+.plead{font-size:clamp(28px,3.6vw,62px);line-height:1.12;font-weight:600;letter-spacing:-.03em;max-width:24ch;margin:clamp(12px,2vh,24px) 0 0}
+.groups{display:flex;gap:28px;margin-top:clamp(28px,5vh,56px);flex-wrap:wrap}
+.groups a{text-decoration:none;font-weight:500;border-bottom:2px solid currentColor;padding-bottom:4px}
+.proj .panel .key{font-size:clamp(56px,7.4vw,170px);line-height:.9;white-space:nowrap}
+.proj .panel p{margin:14px 0 0;max-width:32ch;font-size:16px;opacity:.85}
+.proj .panel .idx{position:absolute;top:clamp(96px,12vh,140px);left:clamp(16px,4vw,64px);font:400 22px/1 "Instrument Serif",Georgia,serif;font-style:italic;opacity:.8}
+.proj h2{font-size:clamp(64px,7.4vw,140px);line-height:.88}
+.proj h2.long{font-size:clamp(54px,5.6vw,104px)}
+.proj .line{font-size:clamp(20px,1.8vw,28px);line-height:1.3;font-weight:600;letter-spacing:-.015em;margin:0;max-width:30ch}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 32px}
+.meta div{display:grid;gap:4px}
+.meta b{font-weight:600;font-size:17px;line-height:1.35}
+.go{font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;align-self:flex-start}
+.proj:hover .go{opacity:.7}
+.proj{text-decoration:none;color:inherit;display:grid}
+.proj.flip .panel{order:2}
+@media(max-width:900px){.proj.flip .panel{order:0}.proj .panel{min-height:52svh}}
+
+.aerial{position:absolute;inset:0;overflow:hidden;background:#1d1915;z-index:0}
+.aerial svg{position:absolute;width:150%;height:150%;left:-25%;top:-25%;animation:drift 70s ease-in-out infinite alternate;will-change:transform}
+.aerial.b{background:linear-gradient(165deg,#c9806c 0%,#8a5a82 40%,#24305e 75%,#142443 100%)}
+.aerial.b svg{animation-name:drift2;opacity:.55}
+.aerial.b::after{background:linear-gradient(90deg,rgb(16 18 40 / .55),rgb(16 18 40 / .1))!important}
+.photo-bg img{position:absolute;inset:-6%;width:112%;max-width:none;height:112%;object-fit:cover;object-position:50% 72%;animation:kb 30s ease-in-out infinite alternate;will-change:transform}
+.photo-bg::after{background:linear-gradient(90deg,rgb(18 14 10 / .78),rgb(18 14 10 / .35))!important}
+@keyframes drift{from{transform:scale(1) translate(0,0) rotate(0deg)}to{transform:scale(1.18) translate(-7%,5%) rotate(3deg)}}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-3%,2%)}}
+@keyframes drift2{from{transform:scale(1.15) translate(5%,-4%) rotate(-2deg)}to{transform:scale(1) translate(-3%,3%) rotate(1deg)}}
+.aerial::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgb(20 16 12 / .35),rgb(20 16 12 / .8))}
+.onmap{position:relative;z-index:1}
+#work{color:var(--cream)}
+#work .plead{color:var(--cream)}
+@media(prefers-reduced-motion:reduce){.aerial svg,.photo-bg img{animation:none}}
+#cv{color:var(--cream)}
+#cv .plead{color:var(--cream)}
+#cv .it{color:rgb(245 239 228 / .75)}
+#cv .item{border-top-color:rgb(245 239 228 / .25)}
+#cv .item span{color:rgb(245 239 228 / .78)}
+.photo-bg.sunset img{object-position:42% 62%}
+.photo-bg.sunset::after{background:linear-gradient(180deg,rgb(18 14 10 / .5),rgb(18 14 10 / .72))!important}
+#about .panel{--hz:26%}
+.next{--hz:100%;--scrim:0}
+
+@media(max-width:900px){.proj .panel{--hz:46%}#about .panel{--hz:14%}}
+.credit{position:absolute;right:12px;bottom:10px;z-index:2;margin:0;padding:3px 8px;border-radius:4px;background:rgb(18 14 10 / .55);color:rgb(245 239 228 / .85);font-size:10.5px;line-height:1.4;letter-spacing:.02em}
+.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.credit a:hover,.credit a:focus-visible{color:#fff}
+.tex{position:relative;isolation:isolate;overflow:hidden}
+.tex::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px;mix-blend-mode:overlay;opacity:.55}
+.tex::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:70%;aspect-ratio:1;left:10%;top:15%;border-radius:50%;background:radial-gradient(circle,rgb(255 214 196 / .18),transparent 65%);filter:blur(30px);animation:blob 18s ease-in-out infinite alternate}
+@keyframes blob{from{transform:translate(-15%,-10%) scale(.9)}to{transform:translate(25%,30%) scale(1.15)}}
+.next.tex>*,.stats .tex>*{position:relative}
+@media(prefers-reduced-motion:reduce){.tex::after{animation:none}}
+/* night mode: sky tint, grain, colour bleed */
+/* light mode: soft daylight-to-sunset paper with grain and a glow from each sky panel */
+@keyframes drift-l{from{transform:translate(-4%,-3%)}to{transform:translate(4%,3%)}}
+@media not all and (prefers-color-scheme:dark){
+:root:not([data-theme="dark"]) body{background:linear-gradient(180deg,#e4edf3 0%,#eef1f0 14%,#f6f1e8 34%,#f7ece2 58%,#f5e3d9 80%,#efdfe0 100%),#f6f5f2}
+:root:not([data-theme="dark"]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .18 0 0 0 1 -.36'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:240px;opacity:.42}
+:root:not([data-theme="dark"]) body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 45% 35% at 20% 30%,rgb(143 179 207 / .24),transparent 70%),radial-gradient(ellipse 40% 35% at 80% 70%,rgb(220 152 120 / .2),transparent 70%);animation:drift-l 40s ease-in-out infinite alternate}
+:root:not([data-theme="dark"]) .half>.txt{position:relative;isolation:isolate}
+:root:not([data-theme="dark"]) .half>.txt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 75% 90% at 0% 55%,color-mix(in srgb,var(--glow,#8fb3cf) 40%,transparent),transparent 74%)}
+:root:not([data-theme="dark"]) .half.flip>.txt::before{background:radial-gradient(ellipse 75% 90% at 100% 55%,color-mix(in srgb,var(--glow,#8fb3cf) 40%,transparent),transparent 74%)}
+:root:not([data-theme="dark"]) .hero>.txt::before{background:radial-gradient(ellipse 75% 90% at 0% 40%,rgb(214 166 140 / .34),transparent 72%),radial-gradient(ellipse 60% 50% at 100% 0%,rgb(143 179 207 / .3),transparent 70%)}
+@media(max-width:900px){:root:not([data-theme="dark"]) .half>.txt::before,:root:not([data-theme="dark"]) .half.flip>.txt::before{background:radial-gradient(ellipse 120% 60% at 50% 0%,color-mix(in srgb,var(--glow,#8fb3cf) 36%,transparent),transparent 74%)}}
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#e4edf3 0%,#eef1f0 14%,#f6f1e8 34%,#f7ece2 58%,#f5e3d9 80%,#efdfe0 100%),#f6f5f2}
+:root[data-theme="light"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .18 0 0 0 1 -.36'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:240px;opacity:.42}
+:root[data-theme="light"] body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 45% 35% at 20% 30%,rgb(143 179 207 / .24),transparent 70%),radial-gradient(ellipse 40% 35% at 80% 70%,rgb(220 152 120 / .2),transparent 70%);animation:drift-l 40s ease-in-out infinite alternate}
+:root[data-theme="light"] .half>.txt{position:relative;isolation:isolate}
+:root[data-theme="light"] .half>.txt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 75% 90% at 0% 55%,color-mix(in srgb,var(--glow,#8fb3cf) 40%,transparent),transparent 74%)}
+:root[data-theme="light"] .half.flip>.txt::before{background:radial-gradient(ellipse 75% 90% at 100% 55%,color-mix(in srgb,var(--glow,#8fb3cf) 40%,transparent),transparent 74%)}
+:root[data-theme="light"] .hero>.txt::before{background:radial-gradient(ellipse 75% 90% at 0% 40%,rgb(214 166 140 / .34),transparent 72%),radial-gradient(ellipse 60% 50% at 100% 0%,rgb(143 179 207 / .3),transparent 70%)}
+@media(max-width:900px){:root[data-theme="light"] .half>.txt::before,:root[data-theme="light"] .half.flip>.txt::before{background:radial-gradient(ellipse 120% 60% at 50% 0%,color-mix(in srgb,var(--glow,#8fb3cf) 36%,transparent),transparent 74%)}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none!important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:linear-gradient(180deg,#11162f 0%,#1c1736 50%,#11162f 100%) 0 0/100% 100vh repeat-y,#11152b}
+:root:not([data-theme="light"]) body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px;mix-blend-mode:overlay;opacity:.22}
+:root:not([data-theme="light"]) .half>.txt{position:relative;isolation:isolate}
+:root:not([data-theme="light"]) .half>.txt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 85% at 0% 55%,color-mix(in srgb,var(--glow,#5b9bd5) 30%,transparent),transparent 70%)}
+:root:not([data-theme="light"]) .half.flip>.txt::before{background:radial-gradient(ellipse 70% 85% at 100% 55%,color-mix(in srgb,var(--glow,#5b9bd5) 30%,transparent),transparent 70%)}
+:root:not([data-theme="light"]) .hero>.txt::before{background:radial-gradient(ellipse 70% 85% at 0% 40%,rgb(201 128 108 / .22),transparent 70%)}
+@media(max-width:900px){:root:not([data-theme="light"]) .half>.txt::before,:root:not([data-theme="light"]) .half.flip>.txt::before{background:radial-gradient(ellipse 120% 60% at 50% 0%,color-mix(in srgb,var(--glow,#5b9bd5) 28%,transparent),transparent 70%)}}}
+:root[data-theme="dark"] body{background:linear-gradient(180deg,#11162f 0%,#1c1736 50%,#11162f 100%) 0 0/100% 100vh repeat-y,#11152b}
+:root[data-theme="dark"] body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px;mix-blend-mode:overlay;opacity:.22}
+:root[data-theme="dark"] .half>.txt{position:relative;isolation:isolate}
+:root[data-theme="dark"] .half>.txt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 85% at 0% 55%,color-mix(in srgb,var(--glow,#5b9bd5) 30%,transparent),transparent 70%)}
+:root[data-theme="dark"] .half.flip>.txt::before{background:radial-gradient(ellipse 70% 85% at 100% 55%,color-mix(in srgb,var(--glow,#5b9bd5) 30%,transparent),transparent 70%)}
+:root[data-theme="dark"] .hero>.txt::before{background:radial-gradient(ellipse 70% 85% at 0% 40%,rgb(201 128 108 / .22),transparent 70%)}
+@media(max-width:900px){:root[data-theme="dark"] .half>.txt::before,:root[data-theme="dark"] .half.flip>.txt::before{background:radial-gradient(ellipse 120% 60% at 50% 0%,color-mix(in srgb,var(--glow,#5b9bd5) 28%,transparent),transparent 70%)}}
+/* background */
+.cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(28px,5vh,64px)}
+.cv h3{margin-bottom:10px}
+.cv .item{border-top:1px solid var(--rule);padding:16px 0}
+.cv .item b{display:block;font-weight:600;font-size:clamp(19px,1.5vw,22px);line-height:1.3}
+.cv .item span{display:block;color:var(--muted);font-size:15px}
+@media(max-width:900px){.cv{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+/* Let's talk = nightfall: picks up the near-black at the bottom of the Kansas sunset photo */
+.contact{color:var(--cream);background:radial-gradient(ellipse 60% 45% at 18% 48%,rgb(79 69 102 / .32),transparent 70%),radial-gradient(ellipse 50% 35% at 85% 85%,rgb(168 107 108 / .1),transparent 70%),linear-gradient(180deg,#100b0a 0%,#151119 38%,#120f17 70%,#0a090e 100%)}
+.next+.contact{background:radial-gradient(ellipse 75% 20% at 34% 0%,#a86b6c88 0,transparent 70%),radial-gradient(ellipse 60% 45% at 18% 55%,rgb(79 69 102 / .3),transparent 70%),linear-gradient(180deg,#a86b6c 0%,#4f4566 14%,#241c27 36%,#120d11 66%,#0a090e 100%)}
+.contact .it{color:rgb(245 239 228 / .7)}
+.contact .ptitle{font-size:clamp(78px,15vw,290px);line-height:.95}
+.mail{display:inline-block;font-size:clamp(24px,3.4vw,56px);font-weight:600;letter-spacing:-.03em;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px;overflow-wrap:anywhere;margin-top:clamp(18px,3vh,32px)}
+.links{display:flex;gap:28px;flex-wrap:wrap;margin-top:clamp(20px,4vh,40px)}
+.links a{font-weight:500;text-decoration:underline;text-underline-offset:5px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(40px,10vh,120px);padding-top:18px;border-top:1px solid rgb(245 239 228 / .2);font-size:14px;opacity:.75}
+
+/* case page */
+.chead{padding:clamp(120px,18vh,200px) 0 clamp(48px,8vh,96px)}
+.chead .back{display:inline-block;margin-bottom:28px;font-weight:500;text-decoration:none}
+.chead .back:hover{text-decoration:underline}
+.chead h1{font-size:clamp(84px,13vw,250px);line-height:.86}
+.chead h1.long{font-size:clamp(64px,9vw,170px)}
+.chead .sub{font-size:clamp(28px,3.6vw,60px);line-height:1.12;font-weight:600;letter-spacing:-.03em;max-width:26ch;margin:clamp(14px,2vh,24px) 0 clamp(36px,6vh,72px)}
+.chead .meta{max-width:1100px}
+.chead .note{display:inline-block;margin-top:28px;font-size:14px;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:6px 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stats>div+div{border-left:1px solid rgb(245 239 228 / .18)}
+@media(max-width:700px){.stats>div{background:linear-gradient(180deg,transparent 35%,rgb(10 14 26 / .22))}.stats{--dir:180deg;--gs:45% 16%;--g1:100% 14%;--g2:100% 45%;--g3:100% 64%}.stats>div+div{border-left:0;border-top:1px solid rgb(245 239 228 / .18)}}
+.stats div{padding:clamp(28px,4vw,48px) clamp(16px,3vw,40px);color:var(--cream);display:grid;gap:10px;align-content:end;min-height:240px}
+
+.stats b{font:400 clamp(44px,4.4vw,80px)/.95 Anton,Impact,sans-serif}
+.stats span{font-size:15px;opacity:.88;max-width:30ch}
+.deck{padding:clamp(56px,9vh,110px) 0;border-bottom:1px solid var(--rule)}
+.deckhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.deckhead h2{font-size:clamp(56px,6vw,110px)}
+.deckhead p{margin:10px 0 0;color:var(--muted);max-width:60ch}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.slides a{display:block;text-decoration:none;color:var(--muted);font-size:14px}
+.slides img{display:block;width:100%;border:1px solid var(--rule);margin-bottom:8px;transition:transform .2s}
+.slides a:hover img{transform:translateY(-3px)}
+.block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,90px);padding:clamp(56px,9vh,110px) 0;border-bottom:1px solid var(--rule);scroll-margin-top:40px}
+.block h2{font-size:clamp(52px,6vw,112px);position:sticky;top:110px;align-self:start}
+.prose{font-size:clamp(17px,1.3vw,19px);color:var(--muted);line-height:1.75}
+.prose p{margin:0 0 16px}
+.prose p:first-child{color:var(--ink);font-size:clamp(21px,1.9vw,30px);line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.prose b,.prose strong{color:var(--ink);font-weight:600}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:1.2em}
+.prose li{margin-bottom:10px}
+.prose table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.prose th{color:var(--ink);font-weight:600;border-bottom:1px solid var(--ink)}
+.prose .tw{overflow-x:auto}
+.prose h3{color:var(--ink);font-size:clamp(18px,1.4vw,21px);font-weight:600;letter-spacing:-.01em;margin:30px 0 12px}
+.prose li ul{margin:10px 0 0}
+.prose figure{margin:8px 0 28px}
+.prose figure a{display:block}
+.prose figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule)}
+@media(max-width:900px){.block{grid-template-columns:minmax(0,1fr)}.block h2{position:static}}
+.next{display:block;text-decoration:none;color:var(--cream);padding:clamp(64px,12vh,140px) 0}
+.next .d{font-size:clamp(64px,10vw,190px);display:block;margin-top:10px}
+.next .it{color:rgb(245 239 228 / .75)}
+.next:hover .d{opacity:.85}
+.pill{display:inline-block;padding:13px 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.pill:hover{opacity:.85}
+html{scroll-behavior:smooth}
+.snap .txt>*,.snap .panel>*,.snap.sec .wrap>*{opacity:0;transform:translateY(48px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.snap.in .txt>*,.snap.in .panel>*,.snap.in.sec .wrap>*{opacity:1;transform:none}
+.snap.in .txt>*:nth-child(2),.snap.in .panel>*:nth-child(2),.snap.in.sec .wrap>*:nth-child(2){transition-delay:.08s}
+.snap.in .txt>*:nth-child(3),.snap.in .panel>*:nth-child(3),.snap.in.sec .wrap>*:nth-child(3){transition-delay:.16s}
+.snap.in .txt>*:nth-child(4),.snap.in .panel>*:nth-child(4),.snap.in.sec .wrap>*:nth-child(4){transition-delay:.24s}
+.snap.in .txt>*:nth-child(n+5),.snap.in.sec .wrap>*:nth-child(n+5){transition-delay:.32s}
+.hero .photo img{transform:scale(1.06);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.hero.in .photo img{transform:none}
+.panel{transition:filter .6s}
+.no-js .snap *{opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snap *{opacity:1!important;transform:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.slides img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Miller Brown</a>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#cv">Background</a></nav>
+    <a class="talk" href="#contact">Let's Talk</a>
+  </div>
+</header>
+<main id="app"></main>
+<script>
+{
+const cases = [
+{
+  id:"awg", short:"AWG: Grocer's Kart relaunch and Team AWG",
+  title:"Relaunching Grocer's Kart and rebuilding the Team AWG catalog",
+  kicker:"Marketing internship · Associated Wholesale Grocers",
+  tags:"Customer research · Product strategy · Vendor management",
+  key:"1,464", keycap:"products analyzed, about 400 cut for the relaunch",
+  line:"Led two e-commerce projects from research to relaunch and presented to AWG's CEO and C-⁠suite.",
+  summary:"During my marketing internship at AWG, I led two e-commerce projects: the relaunch of Grocer's Kart, their online store for retailer apparel and promotional materials, and an overhaul of the Team AWG website. I presented my research and strategy to AWG's C-⁠suite, including the CEO, at the end of my internship.",
+  stats:[["1,464","products analyzed and recategorized"],["~400","products cut from the catalog"],["23","responses to the Grocer's Kart survey"],["77","responses to the Team AWG site survey"],["C-⁠suite","final presentation, including the CEO"]],
+  sections:[
+   ["The challenge","<p>Grocer's Kart, formerly called Ecomm, sells signage, apparel, and printables to AWG's member retailers. Orders had dropped off significantly since Covid, which made the question clear: how do we win those retailers back?</p>"],
+   ["My role","<p>I led the Grocer's Kart project through every phase: customer research, the product analysis and recategorization, the move to a new site provider, the reintroduction campaign, and the relaunch.</p>"],
+   ["Approach","<ol><li><b>Revamp.</b> I analyzed the current site, worked closely with the new site provider, and managed the relationship with the outgoing one. I ran informal interviews, a virtual focus group, and a customer survey to learn why retailers were buying elsewhere. Then I analyzed all 1,464 products and recategorized the catalog into condensed groups: value proposition and specialty signage, AWG brands, forms and shelf hardware tags, store-branded material, and seasonal. That cut about 400 products from the catalog.</li><li><b>Reintroduce.</b> I told the Grocer's Kart story across different channels AWG's retailers already use: an article in Compete, an episode of the Grocer's Pod podcast, and a webinar for AWG's Division Managers.</li><li><b>Relaunch.</b> I planned promotion through StoreFront and built a mid-August relaunch with a Flash Deal schedule through year-end.</li></ol>"],
+   ["Key insights","<ul><li><b>Price and customization drive retailers elsewhere.</b> When surveyed retailers were asked why they buy apparel, shelf hardware, and similar grocery promotional materials from other vendors, 65.2% cited cost-effectiveness and 43.5% wanted more customization options. Flash Deals answered the price concern directly, and better communication about Grocer's Kart's customization options addressed those who wanted clearer tools to customize.</li><li><b>Some customers did not know how to use it.</b> 17.4% said they were unsure how to use Grocer's Kart, which made the reintroduction campaign as important as the relaunch.</li><li><b>Shelf hardware showed the strongest demand.</b> It drew more \"likely to purchase\" responses than any other product category.</li></ul>"],
+   ["Team AWG website","<p>Separately, I led changes to the Team AWG website. I surveyed its users and got 77 responses: 61% said product offerings were the one thing they would improve, and 20.8% said no improvements were needed. The problem was the catalog, so I added new product categories and offerings alongside UX/UI and site design updates.</p>"],
+   ["Outcome","<p>Grocer's Kart relaunched in mid-August as planned. AWG has not shared sales results yet, but the Grocer's Kart lead credited me with much of the relaunch's success and endorsed me on LinkedIn.</p>"],
+   ["Deliverables","<ul><li>Customer research: interviews, a virtual focus group, and two surveys</li><li>Product analysis and recategorization of 1,464 products</li><li>Reintroduction content: article, podcast episode, flyer, and Division Manager webinar</li><li>Relaunch and Flash Deal plan</li><li>Final presentation to AWG's CEO and C-⁠suite</li></ul>"]
+  ]
+},
+{
+  id:"dishup-leads", short:"Dishup: Meta lead-generation strategy",
+  title:"An Instagram and Facebook campaign that qualifies its own leads",
+  kicker:"Marketing internship · Dishup",
+  tags:"Campaign strategy · Lead qualification",
+  key:"3 ad concepts", keycap:"built to identify the best spend",
+  line:"Wrote the creative brief and the full strategy for a messaging-ad campaign that one person can run.",
+  summary:"For Dishup, an Italian restaurant-management software company, I wrote a creative brief and developed the full strategy for an Instagram and Facebook campaign that turns ad conversations into qualified sales demos, built so one person can run it.",
+  note:"This is a summary. The full brief is an internal Dishup document and is not posted here.",
+  stats:[["3","ad concepts to test"],["2","platforms: Instagram and Facebook messaging ads"],["BANT","framework used to score leads"],["30 min","product demo as the conversion goal"]],
+  sections:[
+   ["The challenge","<p>Dishup sells an all-in-one operating system for restaurants that connects the menu, orders, kitchen, and payments. It needed a repeatable way to reach independent restaurant owners on social media and sort serious buyers from casual browsers, without a large sales team.</p>"],
+   ["My role","<p>I wrote the brief and developed the entire strategy on my own: the audience, key message, three ad concepts, lead qualification approach, and measurement plan.</p>"],
+   ["The strategy","<ul><li><b>Objective:</b> generate and qualify leads through Instagram and Facebook messaging, moving prospects from an ad to a booked 30-minute product demo.</li><li><b>Audience:</b> owner-operators of independent restaurants, pizzerias, bars, and cafés with one to three locations, plus managers of small restaurant groups as a secondary audience.</li><li><b>Key message:</b> \"Your whole service, finally in sync,\" in a practical, operator-to-operator tone with no tech jargon.</li><li><b>Creative:</b> three ad concepts to test against each other, one built on the pain of a chaotic dinner rush, one on how quickly the product is set up, and one on proof and reliability.</li><li><b>Conversion:</b> every ad opens a chat instead of sending people to a website. A short automated chat asks qualifying questions, then a person follows up with the strongest leads.</li><li><b>Qualification:</b> leads are routed into HubSpot CRM, scored on the BANT framework of Budget, Authority, Need, and Timeline, and sorted by priority, so follow-up time goes to the owners most likely to buy.</li></ul>"],
+   ["Key insight","<p>The goal is qualified conversations, not cheap leads. The brief measures cost per qualified lead and watches how many leads become demos. If an ad brings in cheaper leads but fewer demos, it gets paused rather than scaled.</p>"],
+   ["Outcome","<p>Delivered to the Dishup team as a complete, launch-ready plan, and adopted by the sales team.</p>"],
+   ["Deliverables","<ul><li>Creative brief: objective, audience, key message, and three ad concepts</li><li>Lead qualification approach and follow-up plan</li><li>Campaign measurement plan</li></ul>"]
+  ]
+},
+{
+  id:"ai-survey", short:"Can AI replace a survey? Real vs. AI students",
+  title:"Can AI replace a survey?",
+  kicker:"Personal project · Solo · November 2026",
+  tags:"Survey research · AI testing",
+  key:"100%", keycap:"of one-at-a-time AI students picked DoorDash, vs. 69% of real students",
+  line:"I surveyed 48 college students about food delivery, then had AI pretend to be them and take the same survey.",
+  summary:"I surveyed 48 college students about food delivery and store brand groceries, then had Claude take the same survey as them in four versions, 192 AI respondents in all. I compared the two to see where AI answers match real people and where they don't.",
+  stats:[["48","real college students surveyed, Nov 9 to 13, 2026"],["192","AI respondents across 4 versions"],["100%","of one-at-a-time AI students picked DoorDash"],["69%","of real students use DoorDash most"]],
+  sections:[
+   ["The problem", "<p>AI that answers surveys in place of real people is being pitched as a faster, cheaper way to do consumer research. If it works, teams get answers in minutes. If it doesn't, strategy gets built on consumers who don't exist. I wanted to see where AI answers match real people and where they don't.</p>"],
+   ["What I did", "<ul><li>Wrote an anonymous Google Form survey on food delivery and store brand groceries with Claude's help, mixing multiple choice, 1 to 5 scales, and open answers. Shared it in group chats of college-student friends, and 48 answered between Nov 9 and 13, 2026.</li><li>Had Claude take the same survey as 48 students in four versions, 192 AI respondents in all:<ul><li><b>Batch + profile:</b> told one real student's year, field of study, and housing; up to 10 students answered per conversation.</li><li><b>Batch + generic:</b> one line, the same for all 48; up to 10 per conversation.</li><li><b>One-at-a-time + profile:</b> a real student's profile, with a fresh conversation for each student.</li><li><b>One-at-a-time + generic:</b> the generic line, with a fresh conversation for each student.</li></ul></li><li>Compared answer shares, averages, and counts of 1s and 5s. Checked whether each AI matched the real student it was copying, against simply guessing the most common answer.</li><li>Had Claude tag the 462 open answers to the two delivery app questions by theme, with real and AI answers mixed and unlabeled so the tagging couldn't favor either side. Then reviewed the 33 borderline tags on real answers myself.</li></ul>"],
+   ["What I found", "<p><b>In both One-at-a-time versions, every AI \"student\" picked DoorDash. One-at-a-time + profile rated delivery fees a 2 for 47 of 48 students. Real students split four ways.</b></p><figure class=\"chart\"><a href=\"decks/ai-survey-4.jpg\" target=\"_blank\" rel=\"noopener\"><img src=\"decks/ai-survey-4.jpg\" alt=\"Bar charts comparing 48 real students with 48 One-at-a-time + profile AI students on which delivery app they use most, how often they order, and whether delivery fees are worth it\" loading=\"lazy\"></a></figure><h3>Where AI was confidently wrong</h3><ul><li><b>Non-users.</b> 19% of real students never order delivery. Three of the four AI versions said 0%. Batch + generic said 6%. A delivery app or restaurant brand sizing its market with AI could leave out everyone who doesn't use delivery at all.</li><li><b>DoorDash.</b> 69% of real students use DoorDash most. One-at-a-time + profile and One-at-a-time + generic both said 100%. Run in separate chats, AI can land on the same brand every time.</li><li><b>Strong opinions.</b> 14 real students rated \"fees are worth it\" a 1. Only Batch + generic gave any 1s, 4 of 48. The other three versions gave none. On a 1 to 5 scale, AI tends to stay in the middle and skip the extremes real customers use.</li></ul><h3>How the four AI versions compared</h3><ul><li><b>The simplest version came closest, maybe for the wrong reason.</b> Batch + generic was nearest to the real answer mix on 7 of 8 questions, one of them a tie. On average it was off by 23 points per question, vs. 29 for Batch + profile, 44 for One-at-a-time + profile, and 52 for One-at-a-time + generic. Points off is the share of AI answers you'd have to change to match the real students. But in both Batch versions, the 1st AI student in all 5 batches picked DoorDash and the 2nd picked Uber Eats, so some of that variety came from list position, not the student.</li><li><b>Profiles barely helped.</b> Matched student by student, Batch + profile never beat just guessing the most common real answer, and One-at-a-time + profile did on 1 of 8 questions. Profiles moved One-at-a-time closer to real students, 44 points off vs. 52, but moved Batch further away, 29 vs. 23.</li><li><b>Close on averages, not on spread.</b> Every version was within 0.4 of the real average on each 1 to 5 scale. The gap was at the ends. 14 of 48 real students rated \"I'd switch apps for a $5 discount\" a 5. Out of 48 AI students in each version, the number who gave a 5 was 7 for Batch + generic, 3 for Batch + profile, 2 for One-at-a-time + profile, and 0 for One-at-a-time + generic.</li><li>One-at-a-time + generic was furthest off, clustering even on store brands: 67% said \"about half the time,\" vs. 35% of real students.</li><li>Real students' top reason for picking an app was habit, at 25%, with price close behind at 23%. One-at-a-time + profile picked price 58% of the time and habit 4%. One-at-a-time + generic picked price 73% of the time and habit 2%.</li></ul><h3>What AI got right enough: the direction, not the numbers</h3><p>\"Most students don't pay for a delivery membership\" is a safe pitch line: 73% of real students don't, and all four AI versions agreed, at 69% to 94%. \"80% don't pay,\" the average of the four AI versions, is not. \"Fees are the top complaint\" is also safe: fees were the biggest theme, at 38% of real students who answered, and all four AI versions also put fees first. \"70% say fees,\" the average of the four AI versions, is not.</p>"],
+   ["What I recommend", "<p>Use AI respondents for a quick first read, not to replace real customers.</p><p>They got the general direction right: most students don't pay for a membership, and fees are the top complaint. They weren't reliable for finding non-users, sizing segments, measuring how strongly people feel, predicting what one person will say, or giving exact percentages for a pitch.</p>"],
+   ["My role", "<p>Solo project. I worked with Claude on the survey questions, collected all 48 responses through group chats of college-student friends, chose how to test the AI, and decided what the results mean for a client.</p>"],
+   ["How I used AI, and where I overrode it", "<p>Claude helped me write the survey questions, built the Google Form from a script, generated the AI respondents, did the counting, tagged the open answers, and drafted the chart and slides.</p><p>I wrote the final wording of the AI prompt and chose to test both a profile and a generic version. When Claude flagged that Batch answers were following list position, I chose to rerun every respondent one at a time, which added the two One-at-a-time versions. I picked which findings mattered and what they mean for a client, and Claude fact-checked my notes against the data.</p><p>I reviewed Claude's tags on the 33 real answers that could go either way. I changed 4 tags from price to fees because the cost discrepancies they described were much more related to additional fees than to the original price. For example, I tagged \"Constantly changing price throughout the process\" as fees. That moved fees from 33% to 38% of real complaints. To keep the comparison even, I applied the same rule to the 14 AI answers tagged price that mentioned fees, and changed 2.</p><p>I also spot-checked Claude's math by recalculating two numbers myself in Google Sheets, the 9 students who never order and the 2.23 fee rating average, and both matched.</p>"],
+   ["What I'd do differently", "<p>I'd get more real respondents from a larger, broader pool, including more students outside KU, so the numbers are more reliable. I'd also test a second AI model, or compare different Claude models like Opus and Sonnet.</p><p><b>Limits:</b> 48 college students reached through friends' group chats, mostly at KU, so not a random sample. One AI model, Claude Opus 5.5 at its default effort setting, and one topic.</p>"]
+  ]
+},
+{
+  id:"vnues-social", short:"Vnues: competitor social media review",
+  title:"What makes a competitor's posts get shared",
+  kicker:"Marketing internship · Dishup",
+  tags:"Social media research · Competitive insights",
+  key:"17 posts", keycap:"of Eventbrite content ranked and analyzed for Vnues",
+  line:"Built a workbook from scratch that ranks a competitor's top posts and explains why they worked, used to shape Vnues' social media strategy.",
+  summary:"Vnues is built like Dishup, but for concerts, festivals, bars, and clubs, with ticketing and door management added. To learn what content works for its audience, I built a workbook from scratch that tracks, ranks, and explains the top-performing social posts of a major competitor, Eventbrite. The team used it to shape its social media strategy.",
+  stats:[["17","Eventbrite posts reviewed, May 7 to July 4"],["14 / 3","static posts / reels"],["10,900","views on the top reel"],["18","shares on the top static post"]],
+  sections:[
+   ["The challenge","<p>Vnues needed to know what kind of social content actually gets an events audience to engage and share. Eventbrite is one of the best-known event platforms, so its recent posts were the best place to look for patterns worth repeating, and mistakes worth avoiding.</p>"],
+   ["My role","<p>I built the entire workbook from scratch, using AI tools to help with some of the structure and formulas. I also logged every post and wrote all of the analysis: the notes on each post, the takeaways, and the pattern summary.</p>"],
+   ["Approach","<ul><li><b>Input tracker:</b> logged each post's date, caption, theme, creative format, likes, shares, comments, views, and reel length.</li><li><b>Automatic ranking:</b> static posts rank by shares and reels by views, within each platform and post type, and the top 5 of each are flagged automatically.</li><li><b>Equal-weight score:</b> a simple roll-up of likes, shares, comments, and views to compare posts side by side.</li><li><b>Review sheet:</b> pulls the top 5 static posts and top reels with my notes on what was happening in each post and the takeaway for Vnues.</li><li><b>Summary dashboard:</b> tracks whether each platform has enough posts and notes for a complete review.</li></ul>"],
+   ["Key insights","<ul><li><b>Relatable humor wins shares.</b> The top static post, \"Millennial PR Team vs. Gen Z Social Team,\" had the most likes, 92, and comments, 25, of any static post and tied for the most shares, 18, because it spoke to both of Eventbrite's core audiences at once.</li><li><b>Simple reels reign.</b> The top reel was a 4-second clip of a DJ set that drew 10,900 views. Reels built around one idea, like \"going out\" or \"90s summer,\" were the easiest to watch.</li><li><b>Interactive posts hold attention.</b> A Pride post that had viewers pick an emoji and follow it to an event made people scroll the whole carousel, and tied for the most shares, 18.</li><li><b>Sell the why, not just the what.</b> Posts that showed why an event was worth going to beat simple event lists. Long captions full of statistics underperformed.</li><li><b>Keep carousels short.</b> No more than 4 or 5 images, using meme formats the audience already knows.</li></ul><p style='margin-top:14px'>One caveat I flagged: Eventbrite posted only 3 reels in this window, so the reel findings are directional.</p>"],
+   ["Outcome","<p>The Vnues team used the review to shape its social media strategy around what was and wasn't working for its biggest competitor.</p>"],
+   ["Deliverables","<ul><li>Social top-performers workbook: input tracker, auto-ranking, review sheet, and summary dashboard</li><li>Post-by-post notes and takeaways for 17 Eventbrite posts</li><li>Pattern summary: what to repeat for static posts and reels</li></ul>"]
+  ]
+},
+{
+  id:"ku-ai", short:"KU AI Guidelines: focus group research",
+  title:"What KU students expect from an AI policy",
+  kicker:"MKTG 415 · Team of 5",
+  tags:"Qualitative research · Focus groups",
+  key:"10", keycap:"university AI guidelines reviewed and compared",
+  line:"Researched how KU students and professors use AI and what rules they expect, to inform AI guidelines for university governance.",
+  summary:"KU had no formal policy on AI in coursework, so our five-person team studied how 10 other universities handle it, held a one-hour focus group with 11 KU students, ran a student survey, and interviewed professors to learn what both groups expect from a policy.",
+  stats:[["10","university AI guidelines reviewed"],["11","participants from 9 majors"],["1 hour","moderated, recorded session"],["4","coded themes with timestamped quotes"]],
+  sections:[
+   ["The challenge","<p>Without a university-wide AI policy, KU students and faculty were left guessing: some professors allowed AI freely, some required citation, some banned it. Policies from other schools could show common approaches, but not how KU students and professors use AI or what rules they expect. We needed both views to inform a guidelines policy.</p>"],
+   ["My role","<p>I was one of five researchers, and all of us worked on every stage. One of the biggest parts of my work was helping lead the focus group, and I wrote a significant share of the discussion questions. I also worked with professors, through interviews, to inform the guidelines for university governance.</p>"],
+   ["Approach","<ul><li><b>Secondary research:</b> reviewed AI guidelines from the University of Chicago, Richmond, Illinois, Yale, Tennessee, Oregon, Alabama, Stanford, Vanderbilt, and Oklahoma State, and summarized each one's rules.</li><li><b>Discussion guide:</b> wrote an introduction that set a neutral, judgment-free tone, an icebreaker, and questions using three techniques: storytelling, such as walking us through doing an assignment; voting, such as picking the most useful AI use; and framing with known facts, such as KU's current lack of policy.</li><li><b>Focus group:</b> held a recorded one-hour session on April 2, 2025 with 11 students from majors including Journalism, Computer Science, Accounting, Finance, and Molecular Biology.</li><li><b>Student survey:</b> asked KU students 12 questions about how often they use AI, which uses they find acceptable, whether they want one university-wide policy or rules set by each professor, and their concerns, such as over-reliance and misinformation.</li><li><b>Professor interviews:</b> gathered faculty views on how professors use AI and what rules they expect.</li><li><b>Analysis:</b> grouped the focus group discussion into four themes, each with a summary and supporting quotes tied to timestamps.</li></ul>"],
+   ["Key insights","<ol><li><b>Students see AI as a study aid, not an author.</b> Idea generation, practice problems, and grammar fixes were seen as useful, but several participants had caught AI making things up and trusted it less as a result.</li><li><b>The ethical line is ownership.</b> Using AI \"like a teacher\" to walk through a problem was acceptable; passing off AI output as your own ideas or using it on exams was not.</li><li><b>The bigger worry is the human element.</b> Participants were most concerned that heavy AI use could weaken original thinking, empathy, and in-person social skills.</li><li><b>A ban will not work, but a policy should exist.</b> The group agreed students will use AI regardless, so a policy should limit rather than forbid it, with citation requirements and real grade consequences. Most agreed AI should be restricted in fields where lives are at stake, like healthcare.</li></ol><p style='margin-top:14px'>Other universities pointed the same way. Most leave the final call to each instructor, require citing AI, and frame it as a support for learning rather than a replacement.</p>"],
+   ["Outcome","<p>Our findings fed into a final AI guidelines project that was delivered to KU's governance and administration.</p>"],
+   ["Deliverables","<ul><li>Comparison of 10 university AI policies</li><li>Focus group discussion guide</li><li>Summary of key findings with coded themes and quotes</li><li>Final AI guidelines project delivered to KU governance and administration</li></ul>"]
+  ]
+},
+{
+  id:"dsc", short:"Dollar Shave Club: case analysis",
+  title:"How Dollar Shave Club disrupted shaving, and where it should grow next",
+  kicker:"MKTG 435 Marketing Strategy · Team of 7",
+  tags:"Strategy analysis",
+  key:"22 slides", keycap:"designed for the team's case presentation",
+  line:"Researched the industry history, laid the groundwork for the current competitive landscape, and designed the full 22-slide presentation.",
+  summary:"Using the London Business School case Dollar Shave Club: Disrupting the Shaving Industry, our seven-person team analyzed how a $1-a-month subscription startup challenged Gillette, then recommended where DSC should grow next using current 2026 market data.",
+  stats:[["$4M → $120M","DSC revenue, 2012 to 2015, from the case"],["54%","Gillette's US men's razor share in 2016"],["20% → ~30%","women's share of DSC customers"],["22","slides, which I designed"]],
+  sections:[
+   ["The challenge","<p>Gillette dominated shaving for a century with patents, premium pricing, and heavy advertising. A Fusion 4-pack cost about $0.50 to make and sold for $19.95 to $24.95. Dollar Shave Club entered in 2012 with cheap blades sold online by subscription and a viral YouTube ad. The question was how a low-cost, direct-to-consumer challenger changes an industry whose playbook was \"add another blade,\" and what DSC should do next.</p>"],
+   ["My role","<p>On a seven-person team, I researched and built the opening of the story: how modern shaving developed, from Gillette's 1895 safety razor to the locked-in cartridges, patent walls, blade wars, and markups that left the industry open to a disruptor. I also laid the groundwork for our explanation of the current competitive landscape, and designed the entire presentation.</p>"],
+   ["Approach","<ul><li><b>Industry history and market sizing:</b> traced the razor-and-blades model from Gillette's 1895 safety razor to the 2016 US market: $4.13B for shaving and hair removal and $2.95B for razors and cartridges.</li><li><b>Customer profiles for both brands:</b> Gillette's brand-loyal, premium buyer versus DSC's value-conscious, internet-savvy subscriber with a median age of 36, segmented by DSC's $1, $6, and $9 plans.</li><li><b>Frameworks:</b> a SWOT and a 4 Ps analysis for each company, plus a perceptual map placing DSC as low price and high convenience against Gillette's high price and lower convenience.</li><li><b>Competitive landscape:</b> Schick, BIC, and Dorco. Dorco also manufactured DSC's razors and launched its own direct-to-consumer business in 2015.</li><li><b>Issue identification:</b> DSC used almost no TV, print, or radio, contract manufacturers lowered barriers to entry, and Unilever was reportedly in talks to buy DSC for up to $1B.</li></ul>"],
+   ["Key insight","<p>Gillette's answer to competition had always been more blades and more advertising. That playbook could not answer a different business model. DSC won on price and convenience, not technology, and Gillette's later moves, its own subscription in 2015 and a roughly 12% price cut in 2017, were reactions to that shift.</p>"],
+   ["Recommendations","<ol><li><b>Scale the women's shaving category.</b> Women now make up about 30% of DSC customers, up from 20% at the time of the case. DSC launched women's products in 2026 but its site and content still read as male-focused, so we recommended more women-focused digital content and influencer marketing.</li><li><b>Launch a \"First Shave Starter Kit.\"</b> DSC reports customers stay about two years. Reaching first-time shavers with an affordable kit, simple how-to content, and a spot in existing household bundles could start that relationship earlier.</li></ol>"],
+   ["Deliverables","<ul><li>22-slide case presentation with appendix and sources</li><li>SWOT and 4 Ps for Gillette and DSC</li><li>Perceptual map</li><li>Two growth recommendations</li></ul>"]
+  ]
+}
+];
+
+const order = ['awg','dishup-leads','vnues-social','ai-survey','ku-ai','dsc'];
+cases.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+const internships = ['awg','dishup-leads','vnues-social'];
+const tone = ['p-forest','p-espresso','p-clay'];
+const toneOf = id => tone[order.indexOf(id)%3];
+const extra = {
+  'awg':{big:'AWG',type:'Internship',role:'Project lead'},
+  'dishup-leads':{big:'Dishup',type:'Internship',role:'Strategist and brief author'},
+  'vnues-social':{big:'Vnues',type:'Internship',role:'Workbook architect'},
+  'dsc':{big:'Dollar Shave Club',type:'Coursework',role:'Industry history, competitive landscape, and deck design',long:1},
+  'ku-ai':{big:'KU AI Guidelines',type:'Coursework',role:'Every stage, including helping lead the focus group',long:1},
+  'ai-survey':{big:'Can AI Replace a Survey?',type:'Personal project',role:'Solo researcher',long:1}
+};
+
+// natural sky gradients, sampled from the KC skyline and Kansas sunset photos.
+// The home page runs through one day: midday at the top, sunset by the last project, night at Let's talk.
+// Each block is a sky: deep top (DARK) -> upper sky (UP) -> horizon glow (LIGHT) -> deep bottom,
+// and each block's bottom colour is the next block's top colour so they flow together.
+//              midday     early aft  late aft   golden     sunset     sunset     late sun   dusk       night
+const DARK  = ['#1c3f66','#1d3b5f','#22385a','#26365a','#2b3458','#2e2f52','#2c2a4a','#252541','#161a30'];
+const UP    = ['#35699c','#3a6895','#4a6a8e','#5a6489','#6a5a80','#74557a','#6a4e72','#4f4566','#2c2c48'];
+const LIGHT = ['#8fb3cf','#a3bccf','#bfb4ae','#d6a68c','#dc9878','#d4826c','#c2746a','#a86b6c','#5a4a66'];
+const flow = (k, deg=180) => { const N=DARK.length, i=k%N, j=(k+1)%N, gx = 25 + (k*37)%50;
+  return `background:linear-gradient(180deg, transparent 50%, rgb(10 14 26 / var(--scrim,.32)) 100%),radial-gradient(ellipse 75% 20% at ${gx}% var(--hz,44%), ${LIGHT[i]}88 0, transparent 70%),linear-gradient(${deg}deg, ${DARK[i]} 0%, ${UP[i]} calc(var(--hz,44%) * .5), ${LIGHT[i]} var(--hz,44%), ${UP[i]} calc(var(--hz,44%) + 18%), ${DARK[j]} 100%)`; };
+// project-page numbers strip: one sunset from left (day) to right (dusk); top to bottom on phones
+const band = () => `background:linear-gradient(180deg, rgb(10 14 26 / .1) 0%, transparent 30%, rgb(10 14 26 / .52) 100%),radial-gradient(ellipse var(--gs,22% 70%) at var(--g1,18% 62%), ${LIGHT[1]}55 0, transparent 70%),radial-gradient(ellipse var(--gs,22% 70%) at var(--g2,46% 62%), ${LIGHT[3]}55 0, transparent 70%),radial-gradient(ellipse var(--gs,22% 70%) at var(--g3,64% 70%), ${LIGHT[4]}66 0, transparent 70%),linear-gradient(var(--dir,90deg), ${DARK[0]} 0%, ${UP[0]} 16%, #586a8e 33%, #8a6c7c 49%, #9d6358 64%, #66435f 82%, ${DARK[7]} 100%)`;
+const app = document.getElementById('app');
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const skills = [
+  ['C-⁠suite presentations and vendor management','Presented my AWG research and strategy to the CEO and C-⁠suite, and managed AWG\'s move to a new site provider.'],
+  ['Survey research','AWG customer and site surveys with 23 and 77 responses, plus my own food delivery survey of 48 students.'],
+  ['Focus groups and interviews','Helped lead an 11-student focus group at KU; ran interviews and a virtual focus group at AWG.'],
+  ['Competitive analysis','A review of a competitor\'s top social posts for Vnues and groundwork on the competitive landscape for Dollar Shave Club.'],
+  ['Campaign strategy','The Dishup lead-generation strategy and the Grocer\'s Kart reintroduction campaign.'],
+  ['Evaluating AI for research','Tested 192 AI survey respondents against 48 real students to see where AI answers hold up.']
+];
+
+
+const aerial = (seed, cls='') => {
+  let s = seed; const r = () => (s = s*16807%2147483647)/2147483647;
+  const W=1600,H=1000; let g='';
+  // buildings: denser near a downtown point
+  const cx=W*(.35+r()*.3), cy=H*(.35+r()*.3);
+  for (let i=0;i<900;i++){ const x=Math.floor(r()*W/40)*40+4, y=Math.floor(r()*H/40)*40+4; const d=Math.hypot(x-cx,y-cy); if (r()*700 < d-120) continue; const w=8+r()*24, hh=8+r()*24; g+=`<rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="${hh.toFixed(0)}" fill="rgb(245 239 228 / ${(.05+r()*.12).toFixed(2)})"/>`; }
+  // parks
+  for (let i=0;i<7;i++){ g+=`<rect x="${Math.floor(r()*W/40)*40+4}" y="${Math.floor(r()*H/40)*40+4}" width="${(1+Math.floor(r()*3))*40-8}" height="${(1+Math.floor(r()*3))*40-8}" rx="4" fill="#3c5a3f" opacity=".55"/>`; }
+  // street grid
+  let grid=''; for (let x=0;x<=W;x+=40) grid+=`M${x} 0V${H}`; for (let y=0;y<=H;y+=40) grid+=`M0 ${y}H${W}`;
+  let major=''; for (let x=0;x<=W;x+=200) major+=`M${x} 0V${H}`; for (let y=0;y<=H;y+=200) major+=`M0 ${y}H${W}`;
+  // river and highways
+  const y0=H*(.15+r()*.2), y1=H*(.6+r()*.25);
+  const river=`M-50 ${y0} C ${W*.25} ${y0+260}, ${W*.45} ${y1-380}, ${W*.6} ${y1-60} S ${W*.9} ${y1+120}, ${W+50} ${y1-40}`;
+  const hw1=`M${W*.1} ${H+20} C ${W*.3} ${H*.6}, ${W*.4} ${H*.3}, ${W*.7} -20`;
+  const hw2=`M-20 ${H*.55} C ${W*.35} ${H*.5}, ${W*.65} ${H*.75}, ${W+20} ${H*.62}`;
+  return `<div class="aerial ${cls}" aria-hidden="true"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">
+<path d="${grid}" stroke="rgb(245 239 228 / .07)" stroke-width="1" fill="none"/>${g}
+<path d="${major}" stroke="rgb(245 239 228 / .16)" stroke-width="2.5" fill="none"/>
+<path d="${hw1}" stroke="#a9532f" stroke-opacity=".6" stroke-width="6" fill="none"/><path d="${hw2}" stroke="#a9532f" stroke-opacity=".45" stroke-width="5" fill="none"/>
+<path d="${river}" stroke="#2c4a55" stroke-width="70" fill="none" stroke-linecap="round"/><path d="${river}" stroke="rgb(245 239 228 / .12)" stroke-width="74" fill="none" stroke-dasharray="2 10"/>
+</svg></div>`;
+};
+const contact = () => `
+<section class="snap contact sec tex" id="contact">
+  <div class="wrap onmap">
+    <p class="it">Contact</p>
+    <h2 class="d ptitle">Let's talk</h2>
+    <a class="mail" href="mailto:millertbrown4@gmail.com">millertbrown4@gmail.com</a>
+    <div class="links"><a href="https://www.linkedin.com/in/millerebrown4" target="_blank" rel="noopener">LinkedIn ↗</a><a href="resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a></div>
+    <div class="foot"><span>© 2026 Miller Brown · Overland Park, Kansas</span></div>
+  </div>
+</section>`;
+
+const projSec = (c,n) => { const x = extra[c.id]; return `
+<a class="snap half proj${n%2===0?' flip':''}" href="#${c.id}" id="p-${c.id}" style="--glow:${LIGHT[n%8]}">
+  <div class="panel tex" style="${flow(n)}">
+    <span class="idx">${String(n).padStart(2,'0')} / ${x.type}</span>
+    <b class="d key">${c.key}</b>
+    <p>${c.keycap}</p>
+  </div>
+  <div class="txt">
+    <p class="it" style="margin:0">${c.kicker}</p>
+    <h2 class="d${x.long?' long':''}">${x.big}</h2>
+    <p class="line">${c.line}</p>
+    <div class="meta"><div><span class="it">My role</span><b>${x.role}</b></div><div><span class="it">Focus</span><b>${c.tags.replace(/ · /g,', ')}</b></div></div>
+    <span class="go">View case study →</span>
+  </div>
+</a>`; };
+
+const home = () => `
+<section class="snap half hero" id="top">
+  <figure class="photo"><img src="headshot.jpg" alt="Miller Brown" width="900" height="1080"></figure>
+  <div class="txt">
+    <h1 class="d">Miller<br>Brown</h1>
+    <p class="stmt">A dedicated marketer with a human-first approach to data-driven decisions.</p>
+    <p class="tags"><span>Research</span><span>Strategy</span><span>Insights</span><span>Account management</span></p>
+  </div>
+</section>
+<section class="snap half" id="about" style="--glow:${LIGHT[0]}">
+  <div class="panel tex" style="${flow(0)}">
+    <div class="facts">
+      <div><b>2</b><span><strong>Marketing internships</strong> at Associated Wholesale Grocers and Dishup</span></div>
+      <div><b>6</b><span><strong>Strategic projects</strong>, three from internships, two from coursework, and one personal project</span></div>
+      <div><b>3.97</b><span><strong>GPA</strong> in Marketing and International Business at the University of Kansas</span></div>
+    </div>
+  </div>
+  <div class="txt">
+    <p class="it" style="margin:0">Who I am</p>
+    <h2 class="d big">Research.<br>Strategy.<br>Insights.</h2>
+    <p class="para"><b>I'm a KU marketing student who builds strategy around behavior.</b> Why did retailers stop ordering? Which restaurant owners are serious buyers? What do professors want from an AI policy? I find the answer in the data, then act on it.</p>
+  </div>
+</section>
+<section class="snap sec" id="skills">
+  <div class="wrap">
+    <p class="it" style="margin:0 0 10px">What I do</p>
+    <h2 class="d big">Skills, each tied<br class="dbr"> to a real project.</h2>
+    <div class="skills">${skills.map((s,i)=>`<div><span class="it n">0${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div>
+    <div class="tools"><span class="it">Tools</span><p>Microsoft Office, SQL, Claude, ChatGPT, HubSpot CRM, Canva, and Qualtrics</p></div>
+  </div>
+</section>
+<section class="snap sec" id="work"><div class="aerial photo-bg" aria-hidden="true"><img src="kc-aerial.jpg" alt=""></div>
+  <div class="wrap onmap">
+    <h2 class="d ptitle">Projects</h2>
+    <p class="plead">From research to recommendations.</p>
+    <div class="groups"><a href="#p-awg">3 Internships ↓</a><a href="#p-ai-survey">1 Personal project ↓</a><a href="#p-ku-ai">2 Coursework projects ↓</a></div>
+  </div>
+</section>
+${cases.map((c,i)=>projSec(c,i+1)).join('')}
+<section class="snap sec onphoto" id="cv"><div class="aerial photo-bg sunset" aria-hidden="true"><img src="kansas-sunset.jpg" alt=""></div>
+  <p class="credit">Photo: Phil Sanders / <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></p>
+  <div class="wrap onmap">
+    <p class="it" style="margin:0 0 10px">Background</p>
+    <h2 class="d big">Kansas made.</h2>
+    <p class="plead" style="font-size:clamp(22px,2.4vw,38px)">Graduating from the University of Kansas in May 2027.</p>
+    <div class="cv">
+      <div><h3 class="it">Education</h3>
+        <div class="item"><b>University of Kansas</b><span>B.S. in Marketing and International Business</span><span>May 2027 · 3.97 GPA</span></div>
+        <div class="item"><b>Study Abroad in Rome, Italy</b><span>International Business and Marketing</span></div>
+        <div class="item"><b>Study Abroad in Ljubljana, Slovenia</b><span>International Business</span></div>
+      </div>
+      <div><h3 class="it">Experience</h3>
+        <div class="item"><b>Teaching Assistant</b><span>Business Analytics courses, University of Kansas</span></div>
+        <div class="item"><b>Marketing Intern</b><span>Dishup</span></div>
+        <div class="item"><b>Marketing Intern</b><span>Associated Wholesale Grocers</span></div>
+      </div>
+      <div><h3 class="it">Leadership</h3>
+        <div class="item"><b>Former Vice President</b><span>Alpha Epsilon Pi</span></div>
+        <div class="item"><b>Fellow</b><span>Business Leadership Program</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+${contact()}`;
+
+const decks = {
+  'ai-survey': { pdf:'decks/ai-survey-deck.pdf', pages:9, note:'The slides that present my findings. Claude helped draft the chart and slides.', slides:[[1,'Real vs. AI students'],[6,'Three answers AI got wrong'],[7,'Scorecard'],[8,'Direction vs. numbers']] },
+  dsc: { pdf:'decks/dsc-deck.pdf', pages:20, note:'Our team\'s final class presentation. I researched the industry history, laid the groundwork for the competitive landscape, and designed the deck. The PDF leaves out the section divider and closing Q&A slides.', slides:[[2,'The birth of modern shaving'],[3,'The pre-DSC standard'],[12,'Competitive landscape'],[15,'Perceptual map']] },
+};
+const deckBand = c => { const d = decks[c.id]; if(!d) return '';
+  return `
+<section class="deck">
+  <div class="wrap">
+    <div class="deckhead">
+      <div><h2 class="d">The deck</h2><p>${d.note}</p></div>
+      <a class="pill" href="${d.pdf}" target="_blank" rel="noopener">View full deck PDF ↗</a>
+    </div>
+    <div class="slides">${d.slides.map(s=>`<a href="decks/${c.id}-${s[0]}.jpg" target="_blank" rel="noopener"><img src="decks/${c.id}-${s[0]}.jpg" alt="${s[1]} slide" loading="lazy"><span>${s[0]}. ${s[1]}</span></a>`).join('')}</div>
+  </div>
+</section>`; };
+
+const casePage = (c,i) => {
+  const nx = cases[(i+1)%cases.length], x = extra[c.id];
+  return `
+<section class="chead">
+  <div class="wrap">
+    <a class="back" href="#p-${c.id}">← All projects</a>
+    <h1 class="d${x.long?' long':''}">${x.big}</h1>
+    <p class="sub">${c.line}</p>
+    <div class="meta">
+      <div><span class="it">Project</span><b>${c.kicker}</b></div>
+      <div><span class="it">Focus</span><b>${c.tags.replace(/ · /g,', ')}</b></div>
+      <div><span class="it">My role</span><b>${x.role}</b></div>
+    </div>
+    ${c.note?`<span class="note">${c.note}</span>`:''}
+  </div>
+</section>
+<div class="stats tex" style="${band(i)}">${c.stats.map((s,j)=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+<section class="block wrap" id="${c.id}/overview"><h2 class="d">Overview</h2><div class="prose"><p>${c.summary}</p></div></section>
+${deckBand(c)}
+<div class="wrap">
+  ${c.sections.map(s=>`<section class="block" id="${c.id}/${slug(s[0])}"><h2 class="d">${s[0]}</h2><div class="prose">${s[1].replace(/<table/g,'<div class="tw"><table').replace(/<\/table>/g,'</table></div>')}</div></section>`).join('')}
+</div>
+<a class="next tex" style="${flow(7)}" href="#${nx.id}"><div class="wrap"><span class="it">Next project</span><span class="d">${extra[nx.id].big} →</span></div></a>
+${contact()}`;
+};
+
+let current = null;
+const hdr = document.querySelector('header.top');
+const DARKSEL = '.panel,.tex,.photo-bg,.hero .photo,#work,#cv,.contact,.stats,.next';
+const darkMode = () => { const th = document.documentElement.dataset.theme; return th ? th === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+const onColor = el => { if (darkMode()) return true; const r = el.getBoundingClientRect(); if (!r.width) return false;
+  return document.elementsFromPoint(r.left + r.width/2, el.offsetTop + el.offsetHeight/2).filter(e => !hdr.contains(e)).some(e => e.closest(DARKSEL)); };
+const paintHeader = () => { const b = hdr.querySelector('.brand'), n = hdr.querySelector('nav'), t = hdr.querySelector('.talk');
+  b.classList.toggle('on', onColor(b)); const r = onColor(t); t.classList.toggle('on', r); n.classList.toggle('on', r); };
+let ticking = false;
+addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => {
+  hdr.classList.toggle('scrolled', scrollY > 10); paintHeader(); ticking = false; }); }, {passive:true});
+addEventListener('resize', paintHeader);
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', paintHeader);
+let io = null;
+const reveal = () => {
+  const secs = [...document.querySelectorAll('.snap')];
+  if (!('IntersectionObserver' in window)) { secs.forEach(s=>s.classList.add('in')); return; }
+  if (io) io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), {threshold:.25});
+  secs.forEach(s=>io.observe(s));
+};
+const route = () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const [page, sub] = h.split('/');
+  const i = cases.findIndex(c=>c.id===page);
+  const view = i>=0 ? page : 'home';
+  if (view !== current) {
+    app.innerHTML = i>=0 ? casePage(cases[i],i) : home();
+    document.title = i>=0 ? `${cases[i].short} | Miller Brown` : 'Miller Brown Portfolio';
+    document.documentElement.classList.toggle('snapping', i<0);
+    current = view;
+    reveal();
+  }
+  requestAnimationFrame(paintHeader); setTimeout(paintHeader, 700);
+  const target = sub ? document.getElementById(h) : (i<0 && page ? document.getElementById(page) : null);
+  if (target) target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  else if (!page || (i>=0 && !sub)) scrollTo({top:0, behavior:'instant'});
+};
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
